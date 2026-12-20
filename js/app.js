@@ -2,8 +2,8 @@
   const C = window.CONFIG || {};
   const DONE_COLORED = true;
   const TEST = false;
-  const PER_TREE = 5;  // عدد الإجابات التي تُكمل شجرة
-  const DAILY = 5;     // عدد الأسئلة في اليوم
+  const PER_TREE = 5;  
+  const DAILY = 5;    
 
   function dev() {
     try {
@@ -78,7 +78,7 @@
 
   const app = document.getElementById("app");
 
-  // اعتماد توقيت الرياض لتحديد بداية اليوم ونهايته.
+  
   function today() {
     return new Intl.DateTimeFormat("en-CA", {
       timeZone: "Asia/Riyadh",
@@ -115,16 +115,16 @@
   if (!Array.isArray(S.seen)) S.seen = [];
   if (!Array.isArray(S.usedQuestions)) S.usedQuestions = [];
 
-  // تحويل بيانات النسخة السابقة عند أول تشغيل للنسخة الجديدة.
+ 
   if (!Number.isFinite(S.trees)) S.trees = 0;
   if (!Number.isFinite(S.gardens)) S.gardens = 0;
   if (!Number.isFinite(S.total)) S.total = 0;
   if (!Number.isFinite(S.dailyCount)) S.dailyCount = 0;
   if (!Number.isFinite(S.fruits)) S.fruits = 0;
     if (!Number.isFinite(S.challengeNo)) S.challengeNo = 0;
-  // اعتماد نظام الشجرة الجديدة: كل 5 إجابات تُكمل شجرة.
+ 
 if (S.treeRuleVersion !== 2) {
-    // تحويل الثمار الزائدة المحفوظة إلى أشجار.
+   
   while (S.fruits >= PER_TREE) {
     S.fruits -= PER_TREE;
     S.trees++;
@@ -151,14 +151,13 @@ if (S.treeRuleVersion !== 2) {
     S.answer = null;
   }
 
-  // الأشجار القديمة كانت تُحسب تراكميًا؛ نحولها إلى بساتين مكتملة
-  // وأشجار في البستان الحالي.
+  
   if (S.trees >= 12) {
     S.gardens += Math.floor(S.trees / 12);
     S.trees = S.trees % 12;
   }
 
-  // مزامنة اليوم الجديد دون حذف سجل الأسئلة المستخدمة.
+  
   function refreshDay() {
     const d = today();
     if (S.day !== d) {
@@ -190,7 +189,7 @@ if (S.treeRuleVersion !== 2) {
   let azI = 0;
   let azN = 0;
 
-  // اختيار سؤال لم يُستخدم من قبل حتى تنتهي القائمة.
+ 
   function getQuestionIndex() {
     refreshDay();
 
@@ -226,7 +225,7 @@ if (S.treeRuleVersion !== 2) {
     const qIndex = getQuestionIndex();
     const q = LS[qIndex];
 
-    // تحتسب الإجابة فور اختيارها، سواء كانت صحيحة أو خاطئة.
+    
     S.answer = index;
     ans = index;
 
@@ -240,7 +239,7 @@ if (S.treeRuleVersion !== 2) {
 
     ping("quiz");
 
-    // كل خمس إجابات تُكمل شجرة.
+    
      if (S.fruits >= PER_TREE) {
       completeTree();
     }
@@ -255,10 +254,10 @@ if (S.treeRuleVersion !== 2) {
   S.lastTreeDay = today();
   just = true;
 
-  // تسجيل شجرة مكتملة في الإحصائيات.
+  
   ping("deed");
 
-  // عند إكمال 12 شجرة يكتمل البستان ويبدأ بستان جديد.
+  
   if (S.trees >= 12) {
     S.trees = 0;
     S.gardens++;
@@ -272,7 +271,7 @@ if (S.treeRuleVersion !== 2) {
       lastWhy = LS[qIndex].why || "";
     }
 
-    // بعد آخر سؤال في اليوم ننتقل إلى تحدٍّ جديد في اليوم التالي
+    
     if (S.dailyCount >= DAILY) S.challengeNo++;
 
     S.answer = null;
@@ -414,7 +413,7 @@ function go(v) {
     document.body.append(box);
   }
 
-  /* ===== رسم الشجرة المعتمدة ===== */
+ 
 
   const DEFS =
     '<linearGradient id="hkW" x1="0" x2="1"><stop offset="0" stop-color="#6E432C"/><stop offset=".45" stop-color="#A8704A"/><stop offset="1" stop-color="#7C4C32"/></linearGradient>' +
@@ -509,7 +508,7 @@ function go(v) {
     );
   }
 
-  /* ===== البستان المتعرج ===== */
+
 
   function garden() {
     const cur = S.trees;
@@ -584,7 +583,6 @@ function go(v) {
     );
   }
 
-  /* ===== الشاشات ===== */
 
   const font = el("link");
   font.rel = "stylesheet";
@@ -652,7 +650,7 @@ function go(v) {
     return a;
   }
 
-  /* ===== زخارف ===== */
+  
 
   const svgBox = (body, size, css) => {
     const e = el("span");
@@ -749,7 +747,7 @@ function go(v) {
 
     app.append(c);
 
-    // لوحة إحصائيات المبادرة
+   
     const stats = el("div", "hstats");
 
        const IC = (body) =>
@@ -776,7 +774,7 @@ function go(v) {
 
     app.append(stats);
 
-    // جلب الإحصائيات من Google Sheets
+    
     if (C.COUNTER_URL) {
       window.hayaStatsCallback = data => {
         statValues.visits.textContent = Number(data.visits || 0).toLocaleString("ar-SA");
@@ -884,7 +882,7 @@ function go(v) {
         el("p", 0, "الجواب: " + x.o[x.a] + ". " + x.why)
       );
 
-           // التحدي يظهر مرة واحدة فقط، بعد آخر سؤال في اليوم
+           
           if (S.dailyCount >= DAILY && CH.length) {
              const ch = el("div", "chbox");
              ch.append(
@@ -993,7 +991,7 @@ function go(v) {
     app.append(wrap);
   }
 
-  /* ===== مزرعتي ===== */
+  
 
   const FCSS = `
 #top .tabs button{white-space:nowrap}
@@ -1510,7 +1508,7 @@ body[data-s="done"] #bgfx .ray{opacity:.6}
     xb.focus();
   }
 
-  /* ===== نصائح للبيئة ===== */
+  
 
   const TIPS = [
     { name: "وفّري الماء", icon: "💧", cat: "الماء", why: "الماء العذب قليل في بلادنا، وكل قطرة لها قيمة.", how: ["أغلقي الصنبور أثناء تنظيف أسنانك.", "اطلبي من أهلك إصلاح أي صنبور يقطر.", "اسقي النباتات بكوب بدل الخرطوم."] },
@@ -1597,7 +1595,7 @@ body[data-s="done"] #bgfx .ray{opacity:.6}
     x.focus();
   }
 
-  /* ===== ركن هيا ===== */
+  
 
   const rr = () => {
     const y = window.scrollY;

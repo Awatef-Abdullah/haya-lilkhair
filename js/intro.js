@@ -1,5 +1,4 @@
-/* واجهة الترحيب الجديدة + نوافذ «عن المنصة» و«مقدمة المبادرة» و«انضم لنا»
-   يعمل بجانب app.js دون تعديله: يضيف قائمة الترويسة، ويجمّل صفحة الاسم. */
+
 (()=>{
 const C=window.CONFIG||{};
 const OWNER=C.OWNER||"",SCHOOL=C.SCHOOL||"",WA=C.WHATSAPP_URL||"",NAME=C.INITIATIVE_NAME||"هيّا للخير";
@@ -80,7 +79,7 @@ body.is-welcome #app>.arch img{height:min(calc(100vh - 150px),720px)!important;w
 body:not(.is-welcome) #app{zoom:.8}`;
 const st=$("style");st.textContent=CSS;document.head.append(st);
 
-/* مشهد الطبيعة خلف صفحة الترحيب */
+
 function turbine(x,y,h,s){const w=h/14;return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-'+w+' 0L-'+(w/2)+' -'+h+'H'+(w/2)+'L'+w+' 0Z" fill="#fff" stroke="#D5E0E8"/><g transform="translate(0 -'+h+')"><g class="bl'+(s>.8?'':' b2')+'" fill="#fff" stroke="#D5E0E8" stroke-width="1"><path d="M0 0C-4-18-4-'+(h*.5)+' 0-'+(h*.62)+'C4-'+(h*.5)+' 4-18 0 0Z"/><path d="M0 0C-4-18-4-'+(h*.5)+' 0-'+(h*.62)+'C4-'+(h*.5)+' 4-18 0 0Z" transform="rotate(120)"/><path d="M0 0C-4-18-4-'+(h*.5)+' 0-'+(h*.62)+'C4-'+(h*.5)+' 4-18 0 0Z" transform="rotate(240)"/></g><circle r="6" fill="#E8EEF2" stroke="#D5E0E8"/></g></g>'}
 function tree(x,y,s,c1,c2){return '<g transform="translate('+x+' '+y+') scale('+s+')"><path d="M-9 0L-4 -90H4L9 0Z" fill="#8A5A3B"/><path d="M0 -60L-40 -100" stroke="#8A5A3B" stroke-width="6" stroke-linecap="round"/><g fill="'+c2+'"><circle cx="0" cy="-140" r="62"/><circle cx="-48" cy="-108" r="42"/><circle cx="48" cy="-108" r="44"/></g><g fill="'+c1+'"><circle cx="-8" cy="-150" r="46"/><circle cx="-40" cy="-115" r="30"/><circle cx="36" cy="-118" r="32"/></g></g>'}
 function bush(x,y,s){return '<g transform="translate('+x+' '+y+') scale('+s+')"><g fill="#4E9A45"><ellipse cx="0" cy="-26" rx="46" ry="30"/><ellipse cx="-34" cy="-14" rx="30" ry="20"/><ellipse cx="34" cy="-14" rx="32" ry="22"/></g><g fill="#6FBE5C"><ellipse cx="-6" cy="-34" rx="30" ry="18"/></g><g><circle cx="-28" cy="-30" r="6" fill="#F2557F"/><circle cx="18" cy="-40" r="6" fill="#fff"/><circle cx="34" cy="-22" r="5" fill="#F2C14E"/></g></g>'}
@@ -100,7 +99,6 @@ bush(60,880,1.5)+bush(260,890,1)+bush(1180,890,1.1)+bush(1390,890,1.6)+
 '<span class="bf" style="left:9%;top:42%;width:46px">'+BUTTERFLY+'</span><span class="bf" style="left:88%;top:70%;width:38px;animation-duration:12s">'+BUTTERFLY.replace(/#F39EB6/g,"#F2A33A").replace(/#F7B9CB/g,"#F7C67A")+'</span>';
 document.body.prepend(b)}
 
-/* النوافذ */
 let tab = "about";
 
 function body(t) {
@@ -241,8 +239,8 @@ function sync() {
   if (!top) return;
   const cur = top.querySelector(".inav");
 
-  if (w && !cur) top.append(navFull());   // القائمة تظهر في الترحيب فقط
-  if (!w && cur) cur.remove();            // وتُزال بعد تسجيل الدخول
+  if (w && !cur) top.append(navFull());  
+  if (!w && cur) cur.remove();            
 }
 let q = 0;
 new MutationObserver(() => {
