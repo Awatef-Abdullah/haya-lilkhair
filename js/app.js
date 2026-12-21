@@ -4,6 +4,8 @@
   const TEST = false;
   const PER_TREE = 5;  
   const DAILY = 5;    
+  const MAX_TREES_DAY = 3; 
+
 
   function dev() {
     try {
@@ -167,7 +169,11 @@ if (S.treeRuleVersion !== 2) {
       S.activeQuestion = null;
       S.answer = null;
       S.last = "";
+      S.treeFull = false;
+      S.extraToday = 0;
+      S.declinedDay = "";
       save();
+     
     }
   }
 
@@ -185,6 +191,7 @@ if (S.treeRuleVersion !== 2) {
   let farmTab = "map";
   let lastWhy = "";
   let just = false;
+  let extraAskedDay = "";
   let azC = Object.keys(AZ)[0];
   let azI = 0;
   let azN = 0;
@@ -249,7 +256,7 @@ if (S.treeRuleVersion !== 2) {
   }
 
   function completeTree() {
-  S.fruits = 0;
+  S.treeFull = true;
   S.trees++;
   S.lastTreeDay = today();
   just = true;
@@ -284,6 +291,45 @@ if (S.treeRuleVersion !== 2) {
     } else {
       go("main");
     }
+  }
+    function canExtra() {
+    return S.treeFull && S.dailyCount >= DAILY &&
+      S.declinedDay !== today() &&
+      (1 + (S.extraToday || 0)) < MAX_TREES_DAY;
+  }
+
+  function startExtra() {
+    S.extraToday = (S.extraToday || 0) + 1;
+    S.fruits = 0;
+    S.treeFull = false;
+    S.dailyCount = 0;
+    S.activeQuestion = null;
+    S.answer = null;
+    ans = null;
+    save();
+    go("main");
+  }
+
+  function askExtra() {
+    if (document.querySelector(".mbg.xtra")) return;
+    const bg = el("div", "mbg xtra");
+    const m = el("div", "modal");
+    m.setAttribute("role", "dialog");
+    m.setAttribute("aria-modal", "true");
+    const close = () => { bg.remove(); document.body.style.overflow = ""; };
+    const hd = el("div", "hd");
+    hd.append(el("h2", 0, "أكملتِ شجرتك! 🌳"), img("thumb", 0, "هيا"));
+    const bd = el("div", "bd");
+    bd.append(
+      el("p", 0, "أحسنتِ يا " + S.name + "! هل ترغبين بزراعة شجرة أخرى اليوم مع 5 أسئلة جديدة؟"),
+      btn("نعم، شجرة أخرى 🌱", () => { close(); startExtra(); }, "g"),
+      btn("لا، أراكِ غدًا", () => { S.declinedDay = today(); save(); close(); render(); })
+    );
+    m.append(hd, bd);
+    bg.append(m);
+    bg.onclick = e => { if (e.target === bg) close(); };
+    document.body.append(bg);
+    document.body.style.overflow = "hidden";
   }
 
   function el(t, c, x) {
@@ -566,7 +612,7 @@ function go(v) {
         '<g' + (on || done ? "" : ' filter="url(#hkD)" opacity=".7"') + '>' +
         '<g transform="scale(' + k + ') translate(-350 -540)">' +
         '<use href="#hkT"/>' +
-        (on ? fruits(S.fruits) : done ? FS.map(fruit).join("") : "") +
+                (on ? fruits(S.treeFull ? 0 : S.fruits) : done ? FS.map(fruit).join("") : "") +
         "</g></g></g></g>";
 
       nums += '<g transform="translate(' + x + " " + (y + 17) + ')">' +
@@ -853,7 +899,9 @@ function go(v) {
 
     B.append(
       tree(),
-      el("div", "cap", S.fruits + " من " + PER_TREE + " ثمار، باقي " + (PER_TREE - S.fruits) + " لشجرة جديدة"),
+           el("div", "cap", S.treeFull
+        ? "اكتملت شجرتك! 🌳"
+        : S.fruits + " من " + PER_TREE + " ثمار، باقي " + (PER_TREE - S.fruits) + " لشجرة جديدة"),
     );
 
     const c = el("div", "card");
@@ -865,7 +913,8 @@ function go(v) {
       c.append(
         el("p", "title", "أكملتِ شجرتك اليوم 🌳"),
         el("p", 0, "موعدنا غدًا بإذن الله. ستجدين أسئلة جديدة عند عودتك."),
-        btn("شاهدي بستانك 🌳", () => go("orch"), "g")
+           btn("شاهدي بستانك 🌳", () => go("orch"), "g"),
+        ...(canExtra() ? [btn("زراعة شجرة أخرى 🌱", startExtra)] : [])
       );
     } else if (S.answer === null) {
       c.append(
@@ -899,6 +948,10 @@ function go(v) {
     }
 
     A.append(c);
+    if (finished && canExtra() && extraAskedDay !== today()) {
+      extraAskedDay = today();
+      setTimeout(askExtra, 400);
+    }
   }
 
 
@@ -982,7 +1035,7 @@ function go(v) {
 
     L.append(
       h,
-      el("div", "cap", "الشجرة الحالية: رقم " + (S.trees + 1) + "، ثمارها " + S.fruits + " من " + PER_TREE),
+           el("div", "cap", "الشجرة الحالية: رقم " + (S.trees + 1) + "، ثمارها " + (S.treeFull ? 0 : S.fruits) + " من " + PER_TREE),
       c,
       btn("العودة لشجرتي", () => go("main"), "g")
     );
