@@ -24,7 +24,7 @@ b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-w
 document.body.append(b);
 function open(){
 const bg=document.createElement("div");bg.className="jf-bg";
-bg.innerHTML='<div class="jf-m" role="dialog" aria-modal="true"><button class="jf-x" aria-label="إغلاق">✕</button><h2>انضم لنا</h2><p>تعالي نتعاون على الخير: نذاكر معًا، ونتبادل الملخصات والاختبارات القصيرة، ونعرف أخبار التحديات.</p><div class="jf-note">الانضمام للطالبات بعلم ولي الأمر وموافقته، والمجموعة تحت إشراف معلمة أو ولي أمر. ولا تشاركي رقم جوالك الشخصي أو صورك.</div>'+(WA?'<a class="jf-wa" href="'+WA+'" target="_blank" rel="noopener">انضمي عبر واتساب</a>':'<span class="jf-wa off">سيُضاف رابط المجموعة قريبًا</span>')+'</div>';
+bg.innerHTML='<div class="jf-m" role="dialog" aria-modal="true"><button class="jf-x" aria-label="إغلاق">✕</button><h2>انضم لنا</h2><p>تعالي نكون معًا جزءًا من التغيير! انضمي إلى مجموعة «بيئتي أمانة» لمتابعة أخبار المبادرة والتحديات البيئية، وتبادل الأفكار والمشاركة في الأنشطة.</p>'+(WA?'<a class="jf-wa" href="'+WA+'" target="_blank" rel="noopener">انضمي عبر واتساب</a>':'<span class="jf-wa off">سيُضاف رابط المجموعة قريبًا</span>')+'</div>';
 const close=()=>{bg.remove();document.body.style.overflow="";document.removeEventListener("keydown",esc)};
 const esc=e=>{if(e.key==="Escape")close()};
 bg.querySelector(".jf-x").onclick=close;bg.onclick=e=>{if(e.target===bg)close()};
